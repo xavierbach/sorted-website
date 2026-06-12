@@ -1,5 +1,12 @@
 # Changelog
 
+## [Build 104] — 2026-06-12
+- Compressed demo.mp4 from 9.6MB to 461KB (re-encoded H.264, CRF 28, 30fps, faststart) — visually identical at display size
+- Added poster frame to hero video (demo-poster.webp, the "School chaos, sorted." onboarding screen) so the phone mockup never shows blank
+- New FAQ section between Pricing and CTA — six questions in a native `<details>` accordion (no JS), with matching FAQPage JSON-LD for rich results and an "FAQ" nav link
+- New og-image.png mirroring the hero design: "School newsletters, sorted." headline, subline, trust row, and phone mockup on the warm cream background (replaces icon-on-dark placeholder)
+- Accessibility: `prefers-reduced-motion` now disables the cycling headlines, floating phone, and scroll-reveal animations; added `:focus-visible` outlines for keyboard navigation
+
 ## [Build 103] — 2026-04-30
 - Pricing section copy fix: "Free to start. Easy to keep going." with subtitle that names the actual offer ("Try Sorted free — 10 imports, no card, no account. Hooked? Sorted+ is just $1.99 a month or $17.99 a year") — replaces the misleading "most families never go near the limit" line that didn't fit a 10-import trial
 

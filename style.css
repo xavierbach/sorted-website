@@ -24,6 +24,12 @@
 
 html { font-size: 16px; scroll-behavior: smooth; }
 
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 body {
   font-family: var(--font);
   color: var(--text);
@@ -890,6 +896,73 @@ nav {
   line-height: 1.6;
 }
 
+/* ── FAQ ─────────────────────────────────────────────────────────────────── */
+
+.faq-section {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.faq-list {
+  margin-top: 44px;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-q {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.faq-q:hover { border-color: rgba(249,115,22,0.25); }
+.faq-q[open] {
+  border-color: rgba(249,115,22,0.25);
+  box-shadow: var(--shadow);
+  background: var(--surface);
+}
+
+.faq-q summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  list-style: none;
+}
+.faq-q summary::-webkit-details-marker { display: none; }
+
+.faq-q summary::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--orange);
+  border-bottom: 2px solid var(--orange);
+  transform: rotate(45deg);
+  transition: transform 0.25s ease;
+  flex-shrink: 0;
+  margin-top: -4px;
+}
+.faq-q[open] summary::after {
+  transform: rotate(-135deg);
+  margin-top: 4px;
+}
+
+.faq-q p {
+  padding: 0 22px 20px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 640px;
+}
+
 /* ── CTA ──────────────────────────────────────────────────────────────────── */
 
 .cta {
@@ -1143,6 +1216,23 @@ footer {
   padding: 0;
 }
 .contact-card p { margin-bottom: 20px; font-size: 0.9rem; }
+
+/* ── Reduced motion ───────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .h1-track,
+  .cta-cycle-track,
+  .hero-phone-frame { animation: none; }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .step, .use-case-card, .bento-card, .pricing-card,
+  .btn-primary, .btn-white, .badge-coming-wrap,
+  .screenshot-track, .faq-q summary::after { transition: none; }
+}
 
 /* ── Responsive ───────────────────────────────────────────────────────────── */
 
