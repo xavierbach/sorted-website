@@ -11,6 +11,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sortedapp.io/" />
   <meta property="og:image" content="https://sortedapp.io/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:site_name" content="Sorted" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Sorted — Never miss a school date again." />
@@ -78,7 +80,7 @@
   <nav>
     <div class="container nav-inner">
       <a href="/" class="nav-logo">
-        <div class="nav-logo-icon"><img src="icon.png" alt="Sorted" /></div>
+        <div class="nav-logo-icon"><img src="icon-64.png" alt="Sorted" width="64" height="64" /></div>
         Sorted
       </a>
       <ul class="nav-links">
@@ -153,11 +155,11 @@
               </div>
             </div>
           </div>
-          <div class="carousel-dots" aria-hidden="true" style="display:none;">
-            <button class="dot active" data-index="0"></button>
-            <button class="dot"        data-index="1"></button>
-            <button class="dot"        data-index="2"></button>
-            <button class="dot"        data-index="3"></button>
+          <div class="carousel-dots" style="display:none;">
+            <button class="dot active" data-index="0" aria-label="Screenshot 1"></button>
+            <button class="dot"        data-index="1" aria-label="Screenshot 2"></button>
+            <button class="dot"        data-index="2" aria-label="Screenshot 3"></button>
+            <button class="dot"        data-index="3" aria-label="Screenshot 4"></button>
           </div>
         </div>
       </div>
@@ -171,15 +173,15 @@
       <p class="calendar-strip-label">Works with the calendar you already use</p>
       <div class="calendar-strip-logos">
         <div class="calendar-logo">
-          <img src="apple-calendar.png" alt="Apple Calendar" width="52" height="52" />
+          <img src="apple-calendar.png" loading="lazy" alt="Apple Calendar" width="52" height="52" />
           <span>Apple Calendar</span>
         </div>
         <div class="calendar-logo">
-          <img src="google-calendar.png" alt="Google Calendar" width="52" height="52" />
+          <img src="google-calendar.png" loading="lazy" alt="Google Calendar" width="52" height="52" />
           <span>Google Calendar</span>
         </div>
         <div class="calendar-logo">
-          <img src="outlook-calendar.png" alt="Microsoft Outlook" width="52" height="52" />
+          <img src="outlook-calendar.png" loading="lazy" alt="Microsoft Outlook" width="52" height="52" />
           <span>Outlook</span>
         </div>
       </div>
@@ -430,7 +432,7 @@
   <footer>
     <div class="container footer-inner">
       <a href="/" class="footer-logo">
-        <div class="footer-logo-icon"><img src="icon.png" alt="Sorted" /></div>
+        <div class="footer-logo-icon"><img src="icon-64.png" alt="Sorted" width="64" height="64" /></div>
         Sorted
       </a>
       <ul class="footer-links">
@@ -447,7 +449,7 @@
     </div>
     <div class="footer-badge">
       <a href="https://earlyhunt.com/project/sorted-school-newsletters-sorted" target="_blank" rel="noopener">
-        <img src="https://earlyhunt.com/badges/earlyhunt-badge-light.svg" alt="Featured on EarlyHunt" width="265" height="58" />
+        <img src="https://earlyhunt.com/badges/earlyhunt-badge-light.svg" alt="Featured on EarlyHunt" width="265" height="58" loading="lazy" />
       </a>
     </div>
   </footer>
@@ -508,9 +510,11 @@
         }
       }
 
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
       function play() {
         pause();
-        if (finished) return;
+        if (finished || reduceMotion) return;   // reduced motion: manual dots/swipe only
         timer = setInterval(advance, 2000);
       }
 
@@ -539,6 +543,14 @@
       }
 
       video.addEventListener('ended', startCarousel);
+
+      // Reduced motion: skip the autoplaying demo video entirely — go straight
+      // to the (non-advancing) screenshot carousel.
+      if (reduceMotion) {
+        video.removeAttribute('autoplay');
+        video.pause();
+        startCarousel();
+      }
       video.addEventListener('error', () => {
         video.style.display = 'none';
         clip.style.display = '';

@@ -6,6 +6,8 @@
 - Screenshots (screenshot*.webp) still show older app UI — recapture once the next app version ships
 
 ## Done
+- [x] Reduced-motion support (headline/CTA cyclers, float, reveals, video → static carousel)
+- [x] 64px nav/footer logo, carousel dot labels, og:image dimensions, lazy-loaded below-fold images
 - [x] Compress demo.mp4 (9.1MB → 0.5MB, same 588px resolution, CRF 26 / 30fps / faststart)
 - [x] Add poster frame attribute to video for initial load appearance (demo-poster.jpg)
 - [x] Update og-image.png to reflect the new hero design (1200×630, rendered from site design language)

@@ -1269,3 +1269,14 @@ footer {
     min-width: 46px; max-width: 46px !important; max-height: 46px !important;
   }
 }
+
+/* ── Reduced motion ──────────────────────────────────────────────────────── */
+/* Honour the OS accessibility setting: stop the infinite cycling headline,
+   CTA word cycler and floating phone, and show reveal content immediately. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .h1-track,
+  .cta-cycle-track,
+  .hero-phone-frame { animation: none; }
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+}

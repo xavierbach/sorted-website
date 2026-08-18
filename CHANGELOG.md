@@ -1,5 +1,11 @@
 # Changelog
 
+## [Build 105] — 2026-08-18
+- **Reduced motion support** (previously none): `prefers-reduced-motion` now stops the cycling headline, CTA word cycler, floating phone and scroll-reveal transitions; the demo video is skipped in favour of a non-auto-advancing screenshot carousel (dots/swipe still work)
+- **Nav/footer logo** now a 3KB `icon-64.png` (was the 96KB full-size `icon.png` rendered at ~28px) with explicit dimensions, on all pages
+- Carousel dots gained `aria-label`s and their container is no longer `aria-hidden` (it holds interactive buttons)
+- `og:image:width/height` metas; calendar-strip logos and EarlyHunt badge now `loading="lazy"`
+
 ## [Build 104] — 2026-08-18
 - **Performance:** demo.mp4 re-encoded 9.1MB → 0.5MB (same 588px resolution, CRF 26, 30fps, faststart); added `poster="demo-poster.jpg"` and explicit width/height so the hero paints instantly with no layout shift
 - **Assets:** Google Play badge now hosted locally (`google-play-badge.svg`) instead of hotlinked from Wikimedia
