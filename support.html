@@ -15,8 +15,12 @@
   <meta name="twitter:title" content="Support — Sorted" />
   <meta name="twitter:description" content="Get help with Sorted — the school newsletter calendar app." />
   <meta name="twitter:image" content="https://sortedapp.io/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" href="icon.png" />
+  <meta name="theme-color" content="#E8622A" />
   <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
   <script type="application/ld+json">
   {
@@ -31,7 +35,12 @@
       {
         "@type": "Question",
         "name": "What file types does Sorted support?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Sorted works with PDF files and photos/images (JPEG, PNG, HEIC). It handles both digital PDFs with selectable text and scanned/photographed newsletters." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Sorted works with PDF files, photos and screenshots (JPEG, PNG, HEIC), pasted text, emails, web pages, school portal calendar feeds (ICS/webcal), and even flight booking confirmations. It handles both digital PDFs with selectable text and scanned or photographed newsletters." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Sorted sync between devices?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Your saved events, profiles and schools sync automatically through your own private iCloud, so they carry over to a new iPhone or reinstall. No Sorted account is needed." }
       },
       {
         "@type": "Question",
@@ -41,7 +50,7 @@
       {
         "@type": "Question",
         "name": "How do I assign events to a specific child?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Set up child profiles in Settings, then tap a child's name on any event in the Review screen to assign it." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Set up child profiles in the Profiles tab, then tap a child's name on any event in the Review screen to assign it." }
       },
       {
         "@type": "Question",
@@ -56,7 +65,7 @@
       {
         "@type": "Question",
         "name": "How do I delete all my data?",
-        "acceptedAnswer": { "@type": "Answer", "text": "All data is stored locally on your device. Delete the Sorted app to remove all saved events, profiles, and settings." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Use Reset All Data in Sorted's Settings — it erases your saved events, profiles and settings from the device and clears the private iCloud sync copy. Deleting the app alone removes local data but can leave the iCloud copy behind." }
       }
     ]
   }
@@ -110,7 +119,10 @@
       <div class="faq-item">
         <h3>What file types does Sorted support?</h3>
         <p>
-          Sorted works with <strong>PDF files</strong> and <strong>photos/images</strong> (JPEG, PNG, HEIC).
+          Sorted works with <strong>PDF files</strong>, <strong>photos and screenshots</strong> (JPEG, PNG, HEIC),
+          <strong>pasted text</strong>, <strong>emails</strong>, <strong>web pages</strong>,
+          <strong>school portal calendar feeds</strong> (ICS/webcal links) and even
+          <strong>flight booking confirmations</strong>.
           It can handle both digital PDFs (with selectable text) and scanned/photographed newsletters
           that are image-only — the AI reads both.
         </p>
@@ -139,7 +151,7 @@
       <div class="faq-item">
         <h3>How do I assign events to a specific child?</h3>
         <p>
-          Set up child profiles in <strong>Settings → Profiles</strong>. Once a profile is created,
+          Set up child profiles in the <strong>Profiles</strong> tab. Once a profile is created,
           you'll see child chips on the Review Events screen — tap a child's name on any event
           to assign it to them, or use the "Assign All" row at the top to apply a child to
           every event at once.
@@ -185,11 +197,22 @@
       </div>
 
       <div class="faq-item">
+        <h3>Does Sorted sync between devices?</h3>
+        <p>
+          Yes. Your saved events, child profiles and schools sync automatically through your
+          own <strong>private iCloud</strong> — so they carry over when you get a new iPhone
+          or reinstall the app. There's no Sorted account and nothing is stored on our servers;
+          the sync copy lives in your personal iCloud, which only you can access.
+        </p>
+      </div>
+
+      <div class="faq-item">
         <h3>How do I delete all my data?</h3>
         <p>
-          All Sorted data is stored locally on your device only. To delete everything,
-          simply delete the Sorted app from your iPhone. This removes all saved events,
-          child profiles, and settings permanently.
+          Go to <strong>Settings → Reset All Data</strong> inside Sorted. This permanently removes
+          all saved events, child profiles and settings from your device <em>and</em> clears the
+          private iCloud sync copy. Deleting the app alone removes local data, but the iCloud sync
+          copy can remain until you reset from within the app.
         </p>
       </div>
 

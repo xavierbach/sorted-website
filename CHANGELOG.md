@@ -1,5 +1,16 @@
 # Changelog
 
+## [Build 104] — 2026-08-18
+- **Performance:** demo.mp4 re-encoded 9.1MB → 0.5MB (same 588px resolution, CRF 26, 30fps, faststart); added `poster="demo-poster.jpg"` and explicit width/height so the hero paints instantly with no layout shift
+- **Assets:** Google Play badge now hosted locally (`google-play-badge.svg`) instead of hotlinked from Wikimedia
+- **og-image.png regenerated** to match the redesigned site — new hero headline, brand font, phone mockup with current events-list screenshot (closes TODO item)
+- **Legal pages brought up to date with the app:**
+  - Privacy: iCloud/CloudKit sync disclosure (private database, only the user's Apple ID can access; OAuth tokens and imported documents not synced), Microsoft Outlook integration section, ICS/webcal feed subscriptions, App Attest replaces the "shared secret" description, stored source attachments listed, deletion now points to Settings → Reset All Data (which also clears the iCloud copy)
+  - Terms: section 4 now covers both Google and Microsoft calendar integrations with revoke links and Microsoft Services Agreement reference
+- **Support FAQs updated:** full import-type list (pasted text, web pages, ICS/webcal feeds, flight bookings, screenshots), new "Does Sorted sync between devices?" FAQ, corrected "delete all my data" answer for iCloud sync, "Settings → Profiles" → Profiles tab; FAQPage JSON-LD kept in sync
+- **Homepage accuracy:** pricing cards swap "Multiple child profiles" (free in the app) for "Recurring events" (an actual Sorted+ feature); "Every format supported" card now mentions calendar feeds and flight bookings; "Private by design" card notes private iCloud sync
+- **Consistency/meta:** Plus Jakarta Sans now loads on privacy/support/terms/404 (previously fell back to system fonts), theme-color + apple-touch-icon metas, sitemap lastmod dates
+
 ## [Build 103] — 2026-04-30
 - Pricing section copy fix: "Free to start. Easy to keep going." with subtitle that names the actual offer ("Try Sorted free — 10 imports, no card, no account. Hooked? Sorted+ is just $1.99 a month or $17.99 a year") — replaces the misleading "most families never go near the limit" line that didn't fit a 10-import trial
 

@@ -15,8 +15,12 @@
   <meta name="twitter:title" content="Privacy Policy — Sorted" />
   <meta name="twitter:description" content="Privacy Policy for Sorted — the school newsletter calendar app." />
   <meta name="twitter:image" content="https://sortedapp.io/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" href="icon.png" />
+  <meta name="theme-color" content="#E8622A" />
   <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
 </head>
 <body>
@@ -44,7 +48,7 @@
   <div class="prose-hero">
     <div class="container">
       <h1>Privacy Policy</h1>
-      <p>Last updated: April 2026 (added Google user data sharing disclosure)</p>
+      <p>Last updated: August 2026 (added iCloud sync and Microsoft Outlook disclosures)</p>
     </div>
   </div>
 
@@ -54,7 +58,8 @@
     <div class="info-box">
       <strong>Short version:</strong> Sorted does not collect, store, or sell your personal data.
       Your newsletter content is processed in real time and immediately discarded. No account is required
-      to use Sorted. If you optionally connect Google Calendar, your Google account email and OAuth tokens
+      to use Sorted. Your saved events and profiles sync through your own private iCloud, which only you
+      can access. If you optionally connect Google Calendar or Outlook, your account email and OAuth tokens
       are stored only on your device and are used solely to save events to your calendar.
     </div>
 
@@ -68,7 +73,7 @@
     <h2>2. Information we do not collect</h2>
     <p>We do <strong>not</strong> collect, store, or have access to:</p>
     <ul>
-      <li>Your name or any contact details (unless you optionally sign in with Google — see section 3)</li>
+      <li>Your name or any contact details (unless you optionally sign in with Google or Microsoft — see section 3)</li>
       <li>Your Apple ID or account information</li>
       <li>Your location</li>
       <li>Any analytics, crash reports, or usage statistics</li>
@@ -130,6 +135,23 @@
       including the Limited Use requirements.
     </p>
 
+    <h3>Microsoft Outlook Calendar (optional)</h3>
+    <p>
+      Sorted also offers an optional Microsoft Outlook calendar integration via Microsoft's secure
+      OAuth 2.0 flow (Microsoft Graph API). It works the same way as the Google integration:
+      Sorted can create, update, and delete events you save, and list your calendars so you can
+      choose where events go. Your Microsoft account email and OAuth tokens are stored only in
+      your device's secure Keychain and are never transmitted to us or any third party. You can
+      disconnect Outlook at any time from Sorted's Settings screen, which removes all stored
+      tokens from your device.
+    </p>
+
+    <h3>Calendar feed subscriptions (ICS/webcal)</h3>
+    <p>
+      If you subscribe to a school portal calendar feed, the feed URL you provide is fetched to
+      read its events. Feed URLs are stored on your device and are not used for any other purpose.
+    </p>
+
     <h2>4. Newsletter content and AI processing</h2>
     <p>
       When you import a newsletter, its text or images are sent to our secure processing proxy
@@ -143,26 +165,35 @@
       <li>Anthropic's data handling is governed by <a href="https://www.anthropic.com/privacy" target="_blank" rel="noopener">Anthropic's Privacy Policy</a></li>
     </ul>
     <p>
-      The proxy uses a shared secret to verify requests come from the Sorted app.
+      Requests to the proxy are verified using Apple's App Attest, which cryptographically
+      confirms they come from a genuine copy of the Sorted app on a real device.
       Your Anthropic API key is never exposed to the app or stored on your device.
     </p>
 
-    <h2>5. Data stored on your device</h2>
+    <h2>5. Data stored on your device and in your iCloud</h2>
     <p>
-      Sorted stores the following data <strong>locally on your device only</strong>,
-      using Apple's standard secure storage (UserDefaults and app sandbox):
+      Sorted stores the following data on your device, using Apple's standard secure
+      storage (UserDefaults, the app sandbox, and the Keychain):
     </p>
     <ul>
       <li>Child profile names and colours you have set up</li>
       <li>Events you have saved through the app</li>
+      <li>Schools and care services you have added</li>
+      <li>Original photos/PDFs you imported, kept so you can view the source of a saved event</li>
       <li>Your in-app settings and preferences</li>
       <li>Import usage count (for the free tier)</li>
-      <li>If Google Calendar is connected: your Google account email and OAuth tokens (stored in your device's secure Keychain)</li>
+      <li>If Google Calendar or Outlook is connected: your account email and OAuth tokens (stored in your device's secure Keychain)</li>
     </ul>
     <p>
-      This data is private to your device and is not transmitted to us or any third party.
-      It may be included in iCloud backups if you have iCloud Backup enabled — this is
-      controlled by your iPhone settings, not Sorted.
+      <strong>iCloud sync:</strong> your saved events, child profiles, and schools/care services
+      sync between your devices through Apple's CloudKit, stored in the <strong>private database
+      of your own iCloud account</strong>. Only your Apple ID can access this data — we cannot
+      read it, and it is never sent to our servers. OAuth tokens and imported documents are
+      not synced.
+    </p>
+    <p>
+      Device data may also be included in iCloud backups if you have iCloud Backup enabled —
+      this is controlled by your iPhone settings, not Sorted.
     </p>
 
     <h2>6. Purchases and subscriptions</h2>
@@ -190,6 +221,16 @@
         <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy →</a>
       </li>
       <li>
+        <strong>Microsoft Graph API</strong> — Optional integration to save events directly to Outlook Calendar.
+        Access is granted by you via OAuth and used only to create, update, and delete events on your behalf.
+        <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Privacy Statement →</a>
+      </li>
+      <li>
+        <strong>Apple iCloud / CloudKit</strong> — Syncs your Sorted data between your devices via your own
+        private iCloud database, accessible only to your Apple ID.
+        <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Privacy Policy →</a>
+      </li>
+      <li>
         <strong>Apple App Store / StoreKit</strong> — In-app purchases.
         <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Privacy Policy →</a>
       </li>
@@ -200,15 +241,18 @@
     <p>
       Sorted is designed for use by parents and guardians. The app does not knowingly
       collect any personal information from children. Child profile information (names
-      and colours) entered by parents is stored only on the local device and is never
-      transmitted to us.
+      and colours) entered by parents is stored on the device and in the parent's own
+      private iCloud, and is never transmitted to us.
     </p>
 
     <h2>9. Data retention and deletion</h2>
     <p>
       Because we do not collect personal data, there is nothing for us to delete.
-      All data stored by Sorted lives on your device. You can delete all app data
-      at any time by deleting the Sorted app from your iPhone.
+      All data stored by Sorted lives on your device and in your own private iCloud.
+      To erase everything, use <strong>Reset All Data</strong> in Sorted's Settings —
+      this removes all local data and clears the iCloud sync copy. Deleting the app
+      removes local data, but the iCloud sync copy can remain until you reset from
+      within the app.
     </p>
 
     <h2>10. Changes to this policy</h2>
